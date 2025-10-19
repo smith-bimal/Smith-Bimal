@@ -6,7 +6,13 @@ const Experience = () => {
     const [hovered, setHovered] = useState(null);
     const experiences = [
         {
-            period: "Mar 2025 - Present",
+            period: "June 2025 - Present",
+            roles: [
+                { title: "SDE-I (Backend)", company: "Do Dash (Melchizedek Technologies Pvt. Ltd., Hyderabad" }
+            ]
+        },
+        {
+            period: "Mar 2025 - June 2025",
             roles: [
                 { title: "Junior Software Engineer (Backend)", company: "Xohani Solutions (Blacklog India) Pvt. Ltd., Delhi" }
             ]
@@ -14,7 +20,7 @@ const Experience = () => {
         {
             period: "May 2022 - Sep 2023",
             roles: [
-                { title: "Technical Support Engineer", company: "Concentrix Services India Pvt. Ltd., Bengaluru" }
+                { title: "React JS Developer", company: "Concentrix Services India Pvt. Ltd., Bengaluru" }
             ]
         }
     ];
