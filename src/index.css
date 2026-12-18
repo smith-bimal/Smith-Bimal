@@ -8,17 +8,3 @@
 .setting-spin {
   animation: spin 3s linear infinite;
 }
-
-.portfolio-shell {
-  background: radial-gradient(ellipse at 5% 10%, #46251f, transparent 38%),
-    radial-gradient(ellipse at 95% 95%, #390f1b, transparent 44%), #100e10;
-  background-attachment: fixed;
-}
-.portfolio-shell p { line-height: 1.65; }
-.portfolio-shell a:focus-visible, .portfolio-shell button:focus-visible {
-  outline: 2px solid #fed7aa;
-  outline-offset: 4px;
-}
-@media (prefers-reduced-motion: reduce) {
-  * { scroll-behavior: auto; animation: none !important; transition: none !important; }
-}

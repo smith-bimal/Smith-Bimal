@@ -19,7 +19,7 @@ const Navigation = ({ activeSection }) => {
         {navItems.map(item => (
           <li key={item.id}>
             <a
-              aria-label={item.label} href={`#${item.id}`}
+              href={`#${item.id}`}
               className={`flex items-center ${activeSection === item.id ? themeColors.text : 'text-neutral-400'} hover:${themeColors.text} transition-colors`}
             >
               <div className="tooltip tooltip-left" data-tip={item.label}>

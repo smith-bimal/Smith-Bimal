@@ -75,10 +75,10 @@ export const useTheme = () => useContext(ThemeContext);
 
 // Theme provider component
 export const ThemeProvider = ({ children }) => {
-    const [currentTheme, setCurrentTheme] = useState('orange'); // Default theme
+    const [currentTheme, setCurrentTheme] = useState('green'); // Default theme
 
     // Get current theme colors
-    const themeColors = themeOptions[currentTheme] || themeOptions.orange;
+    const themeColors = themeOptions[currentTheme];
 
     // Function to change the theme
     const changeTheme = (themeName) => {

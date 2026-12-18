@@ -1,21 +1,46 @@
-import { useTheme } from '../context/ThemeContext';
+import { ChevronsDown, House } from "lucide-react";
+import { useTheme } from "../context/ThemeContext";
 
-export default function Hero() {
+const Hero = () => {
   const { themeColors } = useTheme();
+
   return (
-    <section id="home" className="py-16 lg:py-20 lg:min-h-screen flex flex-col justify-center">
-      <p className={themeColors.text}>Software Engineer at edumerge</p>
-      <h1 className="text-5xl xl:text-7xl font-semibold tracking-tight my-6">
-        Golak B. Bemal
-      </h1>
-      <p className="text-2xl md:text-3xl max-w-xl">Full-stack engineer building web and mobile products.</p>
-      <p className="mt-5 text-lg text-neutral-300 max-w-xl">
-        I build software for college exam teams in Bengaluru. Previously, I maintained four React Native apps and the backend behind a delivery platform.
-      </p>
-      <div className="flex flex-wrap gap-5 mt-9 items-center">
-        <a href="#portfolio" className={`rounded-full px-6 py-3 font-semibold text-black ${themeColors.bg}`}>View projects ↓</a>
-        <a href="#resume" className="underline underline-offset-4">Work experience</a>
+    <section id="home" className="lg:min-h-screen flex items-center lg:py-20 py-16">
+      <div className="max-w-4xl">
+        <div className="mb-6">
+          <h4 className={`flex items-center ${themeColors.text} font-medium text-sm mb-4 animate-fadeIn border rounded-full w-fit px-2 py-0.5`}>
+            <House className="w-4 mr-2" /> Introduce
+          </h4>
+          <h1 className="text-6xl md:text-7xl mb-6 animate-fadeIn">
+            Say Hi from <span className={themeColors.text}>Golak B. Bemal</span>,<br /> Full-Stack Software Engineer
+          </h1>
+        </div>
+
+        <p className="text-neutral-300 text-xl mb-12 animate-fadeIn">
+          I build college ERP software at edumerge in Bengaluru. Previously, I worked on four React Native apps, backend APIs and AWS infrastructure for Do Dash.
+        </p>
+
+        <div className="lg:mb-16 flex items-center justify-between">
+          <div className="flex flex-wrap md:flex-nowrap gap-10 animate-fadeIn">
+            <div>
+              <h2 className="text-4xl font-bold mb-2">10+</h2>
+              <p className="text-neutral-400">Projects<br />Completed</p>
+            </div>
+
+            <div>
+              <h2 className="text-4xl font-bold mb-2">2+</h2>
+              <p className="text-neutral-400">Years of professional<br />development experience</p>
+            </div>
+          </div>
+
+          <a href="#portfolio" className="inline-flex items-center justify-center w-44 h-44 min-w-44 min-h-44 rounded-full animate-spin-slow border-2 border-neutral-500 p-3">
+            <img src="round-text.png" alt="View Projects" className="w-full h-full animate-[spin_5s_linear_infinite]" />
+            <ChevronsDown className="absolute w-10 h-10" />
+          </a>
+        </div>
       </div>
     </section>
   );
-}
+};
+
+export default Hero;
