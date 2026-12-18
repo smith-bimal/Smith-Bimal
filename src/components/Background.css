@@ -7,7 +7,6 @@
 }
 .ambient-art, .liquid-light {
   position: absolute;
-  animation: ambient-drift 24s ease-in-out infinite alternate;
 }
 .ambient-art {
   width: 125%;
@@ -24,26 +23,53 @@
   animation: ambient-turn 110s linear infinite;
 }
 .liquid-light {
-  inset: -9%;
-  opacity: .105;
-  background:
-    radial-gradient(ellipse 55% 42% at 75% 18%, currentColor, transparent 93%),
-    radial-gradient(ellipse 50% 48% at 16% 82%, currentColor, transparent 95%),
-    radial-gradient(ellipse 42% 66% at 70% 98%, #bbb, transparent);
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 80%, #08465c55, transparent 65%);
 }
-@keyframes ambient-drift {
-  from { transform: translate(-5%, -3%) rotate(-4deg); }
-  to { transform: translate(5%, 3%) rotate(5deg); }
+.liquid-light::before, .liquid-light::after {
+  content: "";
+  position: absolute;
+  width: 138%;
+  height: 88%;
+  left: -19%;
+  top: -8%;
+  background: radial-gradient(ellipse 53% 42% at 48% 50%,
+    transparent 35%, currentColor 60%, transparent 85%);
+  animation: aurora-sweep 12s ease-in-out -3s infinite alternate;
+  opacity: .22;
 }
+.liquid-light::after {
+  top: 22%;
+  background: radial-gradient(ellipse 48% 46% at 50% 50%,
+    transparent 28%, #5be8df 52%, #796af8 65%, transparent 89%);
+  animation: aurora-sweep 16s ease-in-out -9s infinite alternate-reverse;
+  opacity: .18;
+}
+@keyframes aurora-sweep {
+  0%   { transform: translate(-16%, -12%) rotate(-22deg) scaleY(.78); }
+  50%  { transform: translate(8%, 12%) rotate(7deg) scaleY(1.22); }
+  100% { transform: translate(16%, -6%) rotate(26deg) scaleY(.68); }
+}
+.ambient-bg[data-paused="true"] .liquid-light::before,
+.ambient-bg[data-paused="true"] .liquid-light::after { animation-play-state: paused; }
 @keyframes ambient-turn { to { transform: rotate(360deg); } }
 .ambient-bg[data-paused="true"] > * { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   html, body, * { scroll-behavior: auto; }
-  .ambient-bg > *, .setting-spin, #home img, .loader3 > * { animation: none !important; }
+  .liquid-light::before, .liquid-light::after, .preview-soft, .ambient-bg > *, .setting-spin, #home img, .loader3 > * { animation: none !important; }
 }
 
 .preview-solid { background: #171717; }
-.preview-soft { background: radial-gradient(ellipse at 70% 15%, #246750, transparent 70%), radial-gradient(ellipse at 10% 100%, #255949, transparent 70%); }
+.preview-soft {
+  background: radial-gradient(ellipse at 70% 15%, #319976, transparent 65%),
+    radial-gradient(ellipse at 15% 85%, #534dad, transparent 65%), #102a33;
+  background-size: 165% 165%;
+  animation: aurora-preview 4s ease-in-out infinite alternate;
+}
+@keyframes aurora-preview {
+  from { background-position: 0% 100%; }
+  to { background-position: 100% 0%; }
+}
 .preview-globe {
   margin: auto;
   max-width: 56.25%;
@@ -53,3 +79,5 @@
   background: repeating-linear-gradient(0deg, #58ba99 0 1px, transparent 1px 12%),
     repeating-linear-gradient(90deg, #58ba99 0 1px, transparent 1px 12%);
 }
+
+[inert] .preview-soft { animation-play-state: paused; }
