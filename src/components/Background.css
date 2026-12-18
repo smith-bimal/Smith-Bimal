@@ -16,7 +16,7 @@
   top: -5%;
   opacity: .16;
 }
-.ambient-art.globe, .ambient-art.orb {
+.ambient-art.globe {
   width: min(110vw, 125vh);
   left: auto;
   right: -24%;
@@ -40,4 +40,16 @@
 @media (prefers-reduced-motion: reduce) {
   html, body, * { scroll-behavior: auto; }
   .ambient-bg > *, .setting-spin, #home img, .loader3 > * { animation: none !important; }
+}
+
+.preview-solid { background: #171717; }
+.preview-soft { background: radial-gradient(ellipse at 70% 15%, #246750, transparent 70%), radial-gradient(ellipse at 10% 100%, #255949, transparent 70%); }
+.preview-globe {
+  margin: auto;
+  max-width: 56.25%;
+  border-radius: 50%;
+  border: 1px solid #58ba99;
+  transform: rotate(-24deg);
+  background: repeating-linear-gradient(0deg, #58ba99 0 1px, transparent 1px 12%),
+    repeating-linear-gradient(90deg, #58ba99 0 1px, transparent 1px 12%);
 }

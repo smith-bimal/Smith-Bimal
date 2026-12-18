@@ -1,3 +1,4 @@
+import { backgrounds } from './backgrounds';
 import { useTheme } from "../context/ThemeContext";
 
 const themeColors = [
@@ -12,22 +13,12 @@ const themeColors = [
     { name: "violet", class: "bg-violet-500", value: "violet" },
 ];
 
-const backgrounds = [
-    ['liquid', 'Soft Liquid'],
-    ['globe', 'Earth Lines Sphere'],
-    ['orb', '3D Abstract Ball'],
-    ['waves', 'Water Waves'],
-    ['strings', 'Simple Strings'],
-    ['solid', 'Solid Color'],
-    ['video', 'Liquids Wavy · original video (13 MB)'],
-];
 
 const ThemeConfigPanel = ({ open, setConfigOpen, background, setBackground }) => {
     const { currentTheme: theme, setCurrentTheme } = useTheme();
 
     const choose = value => {
-        // Require an explicit video request on each visit.
-        localStorage.setItem('portfolio-background', value === 'video' ? 'liquid' : value);
+        localStorage.setItem('portfolio-background', value);
         setBackground(value);
         setConfigOpen(false);
     };
@@ -43,10 +34,10 @@ const ThemeConfigPanel = ({ open, setConfigOpen, background, setBackground }) =>
             inert={!open} className={`overflow-y-auto fixed top-0 right-0 h-full w-full md:w-3xl bg-neutral-900 z-50 transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}
             style={{ maxWidth: "100vw" }}
         >
-            <div className="p-10 pt-20 lg:p-30 transition-all">
-                <h2 className="text-3xl font-light mb-10 lg:mb-16">Configuration</h2>
-                <div className="mb-16 lg:mb-20">
-                    <div className="text-xs font-semibold mb-4 lg:mb-10 text-neutral-400">COLORS</div>
+            <div className="p-6 sm:p-10 pt-20 sm:pt-20 lg:px-20 transition-all">
+                <h2 className="text-3xl font-light mb-8">Configuration</h2>
+                <div className="mb-8">
+                    <div className="text-xs font-semibold mb-4 text-neutral-400">COLORS</div>
                     <div className="flex gap-5 mb-8 flex-wrap">
                         {themeColors.map((color) => (
                             <button
@@ -63,17 +54,20 @@ const ThemeConfigPanel = ({ open, setConfigOpen, background, setBackground }) =>
                     </div>
                 </div>
                 <div>
-                    <div className="text-xs font-semibold mb-4 lg:mb-10 text-neutral-400">BACKGROUNDS</div>
-                    <div className="flex flex-wrap gap-x-8 gap-y-5">
-                        {backgrounds.map(([value, name]) => (
-                            <button type="button" key={value} aria-pressed={value === background}
-                                className={`text-sm cursor-pointer hover:underline underline-offset-4 ${value === background ? 'underline font-semibold' : 'text-neutral-300'}`}
-                                onClick={() => choose(value)}>
+                    <div className="text-xs font-semibold mb-4 text-neutral-400">BACKGROUNDS</div>
+                    <div className="grid grid-cols-3 gap-3 sm:gap-5">
+                        {backgrounds.map(({ id, name, clip }) => (
+                            <button type="button" key={id} aria-pressed={id === background}
+                                className="cursor-pointer text-sm text-left text-neutral-300 hover:text-white aria-pressed:text-white"
+                                onClick={() => choose(id)}>
+                                <span className={`block aspect-video overflow-hidden rounded-lg border mb-2 bg-black ${id === background ? 'border-white ring-1 ring-white' : 'border-neutral-700'}`}>
+                                    {clip && open && <img src={`/motion/${id}.jpg`} alt="" className="size-full object-cover" />}
+                                    {!clip && <span className={`block size-full preview-${id}`} />}
+                                </span>
                                 {name}
                             </button>
                         ))}
                     </div>
-                    <p className="mt-6 text-xs text-neutral-400">Video plays for this visit only. Reduced motion and data saver use a still background.</p>
                 </div>
             </div>
         </div>

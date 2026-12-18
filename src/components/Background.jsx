@@ -1,3 +1,4 @@
+import { backgrounds } from './backgrounds';
 import { memo, useEffect, useRef, useState } from 'react';
 import './Background.css';
 
@@ -5,12 +6,10 @@ const lines = Array.from({ length: 23 }, (_, i) => i - 11);
 
 const Artwork = memo(function Artwork({ mode }) {
   if (mode === 'solid') return null;
-  if (mode === 'liquid') return <div className="liquid-light" />;
-  const globe = mode === 'globe';
+  if (mode === 'soft') return <div className="liquid-light" />;
   return (
-    <svg className={'ambient-art ' + mode} viewBox="0 0 1200 800"
+    <svg className="ambient-art globe" viewBox="0 0 1200 800"
       fill="none" stroke="currentColor" strokeWidth="1.1">
-      {globe ? (
         <g transform="translate(600 400) rotate(-24)">
           <circle r="350" />
           {lines.map(i => (
@@ -20,16 +19,6 @@ const Artwork = memo(function Artwork({ mode }) {
             </g>
           ))}
         </g>
-      ) : lines.map(i => {
-        if (mode === 'orb') return (
-          <ellipse key={i} cx="600" cy="400" rx="345" ry="176"
-            transform={`rotate(${i * 7.8} 600 400)`} />
-        );
-        const offset = i * 14;
-        return <path key={i} d={mode === 'strings'
-          ? `M-100 ${370 + offset} C340 ${-220 - offset} 720 ${1150 + offset} 1300 ${380 - offset}`
-          : `M-100 ${440 + offset} C320 ${-70 + offset} 610 ${930 - offset / 2} 1300 ${270 + offset}`} />;
-      })}
     </svg>
   );
 });
@@ -56,7 +45,8 @@ export default function Background({ mode, color }) {
     };
   }, []);
 
-  const showVideo = mode === 'video' && !limited && !failed;
+  const clip = backgrounds.find(item => item.id === mode)?.clip;
+  const showVideo = clip && !limited && !failed;
   useEffect(() => {
     const player = video.current;
     if (!player) return;
@@ -69,9 +59,11 @@ export default function Background({ mode, color }) {
   return (
     <div aria-hidden="true" className={`ambient-bg ${color}`} data-paused={hidden || limited}>
       {showVideo ? (
-        <video ref={video} muted loop playsInline preload="none" src="/video4.mp4"
-          className="size-full object-cover opacity-30" onError={() => setFailed(true)} />
-      ) : <Artwork mode={mode === 'video' ? 'liquid' : mode} />}
+        <video ref={video} muted loop playsInline preload="none" src={`/motion/${mode}.mp4`} poster={`/motion/${mode}.jpg`}
+          className="size-full object-cover opacity-35" onError={() => setFailed(true)} />
+      ) : clip ? (
+        <img src={`/motion/${mode}.jpg`} alt="" className="size-full object-cover opacity-30" />
+      ) : <Artwork mode={mode} />}
     </div>
   );
 }

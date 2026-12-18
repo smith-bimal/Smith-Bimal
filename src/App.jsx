@@ -14,6 +14,7 @@ import { useTheme } from './context/ThemeContext';
 import DesktopProfile from './components/DesktopProfile';
 import { Settings, X } from 'lucide-react';
 import ThemeConfigPanel from './components/ThemeConfigPanel';
+import { savedBackground } from './components/backgrounds';
 import Background from './components/Background';
 import Loader from './components/Loader';
 
@@ -22,8 +23,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [configOpen, setConfigOpen] = useState(false);
-  const [background, setBackground] = useState(() =>
-    localStorage.getItem('portfolio-background') || 'liquid');
+  const [background, setBackground] = useState(savedBackground);
   const [loading, setLoading] = useState(true);
   const [showLoader, setShowLoader] = useState(true);
 
