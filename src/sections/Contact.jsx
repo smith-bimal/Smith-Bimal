@@ -2,17 +2,15 @@ import { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { AtSign, Paperclip, Send } from 'lucide-react';
 
+const inbox = 'gbbeemal@gmail.com';
+const initialForm = { fullName: '', email: '', phone: '', subject: 'Hiring', message: '' };
+
 const Contact = () => {
   const { themeColors } = useTheme();
 
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    subject: 'Hiring',
-    budget: '',
-    message: ''
-  });
+  const [formData, setFormData] = useState(initialForm);
+  const [status, setStatus] = useState('idle');
+  const sending = status === 'sending';
   const [file, setFile] = useState(null);
   const [error, setError] = useState("");
 
@@ -25,16 +23,54 @@ const Contact = () => {
     setFile(e.target.files[0]);
   };
 
-  const handleSubmit = (event) => {
-    setError("");
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    setError('');
     if (!formData.fullName.trim() || !formData.message.trim()) {
-      event.preventDefault();
-      setError("Please enter your name and a message.");
-    } else if (file && file.size > 10000000) {
-      event.preventDefault();
-      setError("Please choose an attachment under 10 MB.");
+      return setError('Please enter your name and a message.');
+    }
+    if (file && file.size > 10000000) {
+      return setError('Please choose an attachment of 10 MB or less.');
+    }
+    if (!file) data.delete('attachment');
+    if (data.get('_honey')) return setError('Please try again without autofill.');
+
+    setStatus('sending');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 45000);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      if (/activat|confirm your email/i.test(result.message)) {
+        setStatus('failed');
+        setError('The contact form is awaiting activation.');
+        return;
+      }
+      if (!response.ok || ![true, 'true'].includes(result.success)) {
+        throw new Error('Submission rejected');
+      }
+      form.reset();
+      setFormData(initialForm);
+      setFile(null);
+      setStatus('sent');
+    } catch {
+      setStatus('failed');
+      setError('We couldn’t confirm your submission. Your message is still here.');
+    } finally {
+      clearTimeout(timeout);
     }
   };
+
+  const draft = [formData.fullName, formData.email, formData.phone, '', formData.message].join('\n');
+  const emailLink = `mailto:${inbox}?subject=${encodeURIComponent('Portfolio enquiry — ' + formData.subject)}&body=${encodeURIComponent(draft)}`;
 
   return (
     <section id="contact" className="lg:py-20 py-16">
@@ -46,19 +82,15 @@ const Contact = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             Let's Work <span className={themeColors.text}>Together!</span>
           </h2>
-          <h3 className="text-2xl mb-6">gbbeemal@gmail.com</h3>
+          <h3 className="text-2xl mb-6"><a href={`mailto:${inbox}`}>{inbox}</a></h3>
           <p className="text-neutral-400">* Marked fields are required to fill.</p>
         </div>
 
-        {error && (
-          <div role="alert" className="bg-red-500/20 border border-red-500 text-red-300 px-4 py-3 rounded mb-8">
-            {error}
-          </div>
-        )}
-
-        <form action="https://formsubmit.co/gbbeemal@gmail.com" method="POST" encType="multipart/form-data" onSubmit={handleSubmit}>
+        <form action={`https://formsubmit.co/ajax/${inbox}`} method="POST" encType="multipart/form-data"
+          onSubmit={handleSubmit} onChange={() => { setStatus('idle'); setError(''); }}>
+          <fieldset disabled={sending} className="min-w-0">
           <input type="hidden" name="_subject" value={`Portfolio enquiry — ${formData.subject}`} />
-          <input type="hidden" name="_next" value="https://smith-bimal.vercel.app/#contact" />
+          <input type="hidden" name="_template" value="table" />
           <input type="text" name="_honey" hidden tabIndex={-1} autoComplete="off" />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div>
@@ -128,7 +160,7 @@ const Contact = () => {
 
             <div className="md:col-span-2">
               <label htmlFor="message" className="block mb-2 font-medium">
-                Message
+                Message <sup className={themeColors.text}>*</sup>
               </label>
               <textarea
                 id="message"
@@ -164,12 +196,24 @@ const Contact = () => {
 
             <div className="">
               <button
+                disabled={sending}
                 type="submit"
                 className={`flex items-center justify-center ${themeColors.bg} border-2 ${themeColors.border} hover:opacity-90 py-3 px-6 rounded-full transition-all hover:bg-transparent ${themeColors.hover}`}
               >
-                <Send className='w-5 mr-2' /> Send Message
+                <Send className='w-5 mr-2' /> {sending ? "Sending…" : "Send Message"}
               </button>
             </div>
+          </div>
+          </fieldset>
+          <div aria-live="polite">
+            {status === 'sent' && <p className={themeColors.text}>Thanks! Your message was submitted.</p>}
+            {error && <p role="alert" className="text-red-300">{error}</p>}
+            {status === 'failed' && (
+              <p className="mt-2">
+                <a className="underline" href={emailLink}>Open your message in your email app</a>
+                {file && ' and attach the file again'} or email {inbox} directly.
+              </p>
+            )}
           </div>
         </form>
       </div>
