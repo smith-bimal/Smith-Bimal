@@ -11,8 +11,8 @@ const Hero = () => {
           <h4 className={`flex items-center ${themeColors.text} font-medium text-sm mb-4 animate-fadeIn border rounded-full w-fit px-2 py-0.5`}>
             <House className="w-4 mr-2" /> Introduce
           </h4>
-          <h1 className="text-6xl md:text-7xl mb-6 animate-fadeIn">
-            Say Hi from <span className={themeColors.text}>Golak B. Bemal</span>,<br /> Full-Stack Software Engineer
+          <h1 className="text-5xl sm:text-6xl md:text-7xl mb-6 animate-fadeIn">
+            Hi, I’m <span className={themeColors.text}>Golak B. Bemal</span>.<br /> Full-Stack Software Engineer
           </h1>
         </div>
 
@@ -33,7 +33,7 @@ const Hero = () => {
             </div>
           </div>
 
-          <a href="#portfolio" className="inline-flex items-center justify-center w-44 h-44 min-w-44 min-h-44 rounded-full animate-spin-slow border-2 border-neutral-500 p-3">
+          <a href="#portfolio" className="inline-flex items-center justify-center size-28 sm:size-44 shrink-0 rounded-full animate-spin-slow border-2 border-neutral-500 p-3">
             <img src="round-text.png" alt="View Projects" className="w-full h-full animate-[spin_5s_linear_infinite]" />
             <ChevronsDown className="absolute w-10 h-10" />
           </a>

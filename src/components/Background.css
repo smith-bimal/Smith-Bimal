@@ -1,0 +1,43 @@
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.ambient-art, .liquid-light {
+  position: absolute;
+  animation: ambient-drift 24s ease-in-out infinite alternate;
+}
+.ambient-art {
+  width: 125%;
+  height: 110%;
+  left: -12%;
+  top: -5%;
+  opacity: .16;
+}
+.ambient-art.globe, .ambient-art.orb {
+  width: min(110vw, 125vh);
+  left: auto;
+  right: -24%;
+  opacity: .13;
+  animation: ambient-turn 110s linear infinite;
+}
+.liquid-light {
+  inset: -9%;
+  opacity: .105;
+  background:
+    radial-gradient(ellipse 55% 42% at 75% 18%, currentColor, transparent 93%),
+    radial-gradient(ellipse 50% 48% at 16% 82%, currentColor, transparent 95%),
+    radial-gradient(ellipse 42% 66% at 70% 98%, #bbb, transparent);
+}
+@keyframes ambient-drift {
+  from { transform: translate(-5%, -3%) rotate(-4deg); }
+  to { transform: translate(5%, 3%) rotate(5deg); }
+}
+@keyframes ambient-turn { to { transform: rotate(360deg); } }
+.ambient-bg[data-paused="true"] > * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  html, body, * { scroll-behavior: auto; }
+  .ambient-bg > *, .setting-spin, #home img, .loader3 > * { animation: none !important; }
+}

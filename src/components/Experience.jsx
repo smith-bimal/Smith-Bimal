@@ -18,12 +18,6 @@ const Experience = () => {
             ]
         },
         {
-            period: "Mar 2025 - June 2025",
-            roles: [
-                { title: "Junior Software Engineer (Backend)", company: "Xohani Solutions (Blacklog India) Pvt. Ltd., Delhi" }
-            ]
-        },
-        {
             period: "May 2022 - Sep 2023",
             roles: [
                 { title: "Associate Developer", company: "Concentrix Services India Pvt. Ltd., Bengaluru", detail: "Built reusable React interfaces with Tailwind CSS, React Router and Axios across multiple projects." }

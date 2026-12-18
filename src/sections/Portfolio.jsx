@@ -59,10 +59,10 @@ const Portfolio = () => {
           {projects.map(project => (
             <div key={project.id} className={`${project.fullWidth ? 'md:col-span-2' : 'lg:col-span-2 xl:col-span-1'}`}>
               <div className="group overflow-hidden rounded-xl relative">
-                {/* Outer anchor removed, only image is clickable */}
-                <div className="block overflow-hidden relative cursor-pointer" onClick={() => window.open(project.link, "_blank")}>
+                <div className="block overflow-hidden relative">
+                  <a href={project.link} aria-label={`Open ${project.title} demo`} target="_blank" rel="noopener noreferrer" className="absolute inset-0 z-10 focus-visible:ring-2 focus-visible:ring-inset" />
                   <img
-                    src={project.image}
+                    loading="lazy" decoding="async" src={project.image}
                     alt={project.title}
                     className={`w-full ${project.fullWidth ? "h-[500px] group-hover:scale-[1.02]" : "h-[300px] group-hover:scale-[1.05]"} object-cover object-top transition-transform`}
                   />
@@ -86,7 +86,7 @@ const Portfolio = () => {
                           href={project.repo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`text-xs underline mt-2 inline-block text-neutral-400 hover:${themeColors.text} transition-colors`}
+                          className={`relative z-20 text-xs underline mt-2 inline-block text-neutral-400 hover:${themeColors.text} transition-colors`}
                         >
                           View Code
                         </a>

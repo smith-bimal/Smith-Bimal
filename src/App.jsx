@@ -14,6 +14,7 @@ import { useTheme } from './context/ThemeContext';
 import DesktopProfile from './components/DesktopProfile';
 import { Settings, X } from 'lucide-react';
 import ThemeConfigPanel from './components/ThemeConfigPanel';
+import Background from './components/Background';
 import Loader from './components/Loader';
 
 function App() {
@@ -21,26 +22,40 @@ function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [menuOpen, setMenuOpen] = useState(false);
   const [configOpen, setConfigOpen] = useState(false);
+  const [background, setBackground] = useState(() =>
+    localStorage.getItem('portfolio-background') || 'liquid');
   const [loading, setLoading] = useState(true);
   const [showLoader, setShowLoader] = useState(true);
 
-  const handleScroll = () => {
-    const sections = document.querySelectorAll('section[id]');
-
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      const sectionHeight = section.offsetHeight;
-      const scrollY = window.scrollY;
-
-      if (scrollY >= sectionTop - 100 && scrollY < sectionTop + sectionHeight - 100) {
-        setActiveSection(section.getAttribute('id'));
-      }
-    });
-  };
-
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+    let frame;
+    const update = () => {
+      frame = undefined;
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const active = atEnd ? sections.at(-1) :
+        sections.findLast(section => section.getBoundingClientRect().top <= window.innerHeight * 0.32);
+      setActiveSection(active?.id || 'home');
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const close = event => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        setConfigOpen(false);
+      }
+    };
+    window.addEventListener('keydown', close);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('keydown', close);
+    };
   }, []);
 
   useEffect(() => {
@@ -54,7 +69,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const timeout = setTimeout(() => setLoading(false), 1500);
+    const timeout = setTimeout(() => setLoading(false), 450);
     return () => clearTimeout(timeout);
   }, []);
 
@@ -69,14 +84,11 @@ function App() {
   return (
     <div className="bg-neutral-900 text-white relative">
       {showLoader && <Loader onFadeOut={!loading ? () => setShowLoader(false) : undefined} />}
-      {/* Background video - keeping as is per request */}
-      <video className="fixed top-0 left-0 min-w-full min-h-full object-cover z-0 opacity-30" muted autoPlay loop>
-        <source src="video4.mp4" type="video/mp4" />
-      </video>
+      <Background key={background} mode={background} color={themeColors.text} />
 
       {/* Mobile menu button */}
       <button
-        className={`md:hidden fixed top-6 right-2 z-50 flex flex-col justify-center items-center w-12 h-12 ${menuOpen ? 'active' : ''}`}
+        aria-label="Toggle menu" aria-expanded={menuOpen} className={`md:hidden fixed top-6 right-2 z-50 flex flex-col justify-center items-center w-12 h-12 ${menuOpen ? 'active' : ''}`}
         onClick={() => setMenuOpen(!menuOpen)}
       >
         <span className={`block h-0.5 bg-white transition-all ${menuOpen ? 'rotate-45 translate-y-2 mb-1 w-5' : 'mb-1 w-4'}`}></span>
@@ -88,21 +100,14 @@ function App() {
       <SideBar menuOpen={menuOpen} setMenuOpen={setMenuOpen} activeSection={activeSection} configOpen={configOpen} setConfigOpen={setConfigOpen} />
 
       {/* Theme Configuration Panel */}
-      <ThemeConfigPanel open={configOpen} setConfigOpen={setConfigOpen} />
+      <ThemeConfigPanel background={background} setBackground={setBackground} open={configOpen} setConfigOpen={setConfigOpen} />
 
       {/* Main Content */}
       <main className="lg:ml-[26rem] lg:mr-30 xl:ml-[28rem] 2xl:ml-[35rem] 2xl:mr-50 relative">
-        <div className="fixed top-8 -left-1 py-2 px-3 border-2 border-l-0 rounded-r-2xl border-neutral-700 z-50 cursor-pointer bg-neutral-900">
-          {configOpen ?
-            <X className="text-neutral-400"
-              onClick={() => setConfigOpen(false)}
-            />
-            :
-            <Settings
-              className={`setting-spin text-neutral-400`}
-              onClick={() => setConfigOpen(true)}
-            />}
-        </div>
+        <button type="button" aria-label="Background and colours" aria-expanded={configOpen}
+          onClick={() => setConfigOpen(!configOpen)} className="fixed top-8 -left-1 py-2 px-3 border-2 border-l-0 rounded-r-2xl border-neutral-700 z-50 cursor-pointer bg-neutral-900">
+          {configOpen ? <X className="text-neutral-400" /> : <Settings className="setting-spin text-neutral-400" />}
+        </button>
 
 
         <div className="container mx-auto px-4 md:p-10 relative">
