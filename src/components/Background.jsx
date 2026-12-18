@@ -1,27 +1,6 @@
 import { backgrounds } from './backgrounds';
-import { memo, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './Background.css';
-
-const lines = Array.from({ length: 23 }, (_, i) => i - 11);
-
-const Artwork = memo(function Artwork({ mode }) {
-  if (mode === 'solid') return null;
-  if (mode === 'soft') return <div className="liquid-light" />;
-  return (
-    <svg className="ambient-art globe" viewBox="0 0 1200 800"
-      fill="none" stroke="currentColor" strokeWidth="1.1">
-        <g transform="translate(600 400) rotate(-24)">
-          <circle r="350" />
-          {lines.map(i => (
-            <g key={i}>
-              {i > 0 && <ellipse rx={i * 30} ry="350" />}
-              <ellipse cy={i * 30} rx={Math.sqrt(350 ** 2 - (i * 30) ** 2)} ry="13" />
-            </g>
-          ))}
-        </g>
-    </svg>
-  );
-});
 
 export default function Background({ mode, color }) {
   const video = useRef(null);
@@ -57,13 +36,13 @@ export default function Background({ mode, color }) {
   }, [showVideo, hidden]);
 
   return (
-    <div aria-hidden="true" className={`ambient-bg ${color}`} data-paused={hidden || limited}>
+    <div aria-hidden="true" className={`ambient-bg ${color} ${clip ? 'motion-tint' : ''}`} data-paused={hidden || limited}>
       {showVideo ? (
         <video ref={video} muted loop playsInline preload="none" src={`/motion/${mode}.mp4`} poster={`/motion/${mode}.jpg`}
-          className="size-full object-cover opacity-35" onError={() => setFailed(true)} />
+          className="size-full object-cover" onError={() => setFailed(true)} />
       ) : clip ? (
-        <img src={`/motion/${mode}.jpg`} alt="" className="size-full object-cover opacity-30" />
-      ) : <Artwork mode={mode} />}
+        <img src={`/motion/${mode}.jpg`} alt="" className="size-full object-cover" />
+      ) : <div className={mode === 'gradient' ? 'liquid-light' : 'size-full preview-solid'} />}
     </div>
   );
 }

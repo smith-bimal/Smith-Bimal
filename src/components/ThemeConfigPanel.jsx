@@ -15,7 +15,7 @@ const themeColors = [
 
 
 const ThemeConfigPanel = ({ open, setConfigOpen, background, setBackground }) => {
-    const { currentTheme: theme, setCurrentTheme } = useTheme();
+    const { currentTheme: theme, themeColors: palette, setCurrentTheme } = useTheme();
 
     const choose = value => {
         localStorage.setItem('portfolio-background', value);
@@ -60,7 +60,7 @@ const ThemeConfigPanel = ({ open, setConfigOpen, background, setBackground }) =>
                             <button type="button" key={id} aria-pressed={id === background}
                                 className="cursor-pointer text-sm text-left text-neutral-300 hover:text-white aria-pressed:text-white"
                                 onClick={() => choose(id)}>
-                                <span className={`block aspect-video overflow-hidden rounded-lg border mb-2 bg-black ${id === background ? 'border-white ring-1 ring-white' : 'border-neutral-700'}`}>
+                                <span className={`block aspect-video overflow-hidden rounded-lg border mb-2 ${palette.text} ${clip ? 'motion-tint' : 'bg-black'} ${id === background ? 'border-white ring-1 ring-white' : 'border-neutral-700'}`}>
                                     {clip && open && <img src={`/motion/${id}.jpg`} alt="" className="size-full object-cover" />}
                                     {!clip && <span className={`block size-full preview-${id}`} />}
                                 </span>
