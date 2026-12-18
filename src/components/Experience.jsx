@@ -1,65 +1,44 @@
-import { useTheme } from "../context/ThemeContext";
-import React, { useState } from "react";
+import { useTheme } from '../context/ThemeContext';
 
-const Experience = () => {
-    const { themeColors } = useTheme();
-    const [hovered, setHovered] = useState(null);
-    const experiences = [
-        {
-            period: "June 2025 - Present",
-            roles: [
-                { title: "SDE-I (Backend)", company: "Do Dash (Melchizedek Technologies Pvt. Ltd., Hyderabad" }
-            ]
-        },
-        {
-            period: "Mar 2025 - June 2025",
-            roles: [
-                { title: "Junior Software Engineer (Backend)", company: "Xohani Solutions (Blacklog India) Pvt. Ltd., Delhi" }
-            ]
-        },
-        {
-            period: "May 2022 - Sep 2023",
-            roles: [
-                { title: "React JS Developer", company: "Concentrix Services India Pvt. Ltd., Bengaluru" }
-            ]
-        }
-    ];
+const roles = [
+  {
+    company: 'edumerge', title: 'Software Engineer', period: 'Apr 2026 – Present', city: 'Bengaluru',
+    work: 'I develop college ERP workflows for registration, eligibility, hall tickets, attendance and results. I also work on role-based approvals, audit histories and the connections between admission forms, fees and receipts.',
+    tools: 'React.js · PHP · MySQL'
+  },
+  {
+    company: 'Do Dash', title: 'SDE-1 (Backend)', period: 'Jun 2025 – Apr 2026', city: 'Hyderabad',
+    work: 'As the sole developer in a three-person team, I maintained four mobile apps and web interfaces backed by shared APIs. I integrated Razorpay, synchronised delivery updates with Socket.IO and managed AWS deployments.',
+    tools: 'React Native · React.js · Node.js · Express.js · MongoDB · AWS'
+  },
+  {
+    company: 'Xohani Solutions (Blacklog India) Pvt. Ltd.', title: 'Junior Software Engineer (Backend)', period: 'Mar 2025 – Jun 2025', city: 'Delhi'
+  },
+  {
+    company: 'Concentrix', title: 'Associate Developer', period: 'May 2022 – Sep 2023', city: 'Bengaluru',
+    work: 'I built reusable React components and page layouts across multiple projects, implemented client-side navigation and connected interfaces to backend APIs.',
+    tools: 'React.js · Tailwind CSS · React Router · Axios'
+  },
+  {
+    company: 'Lenovo India', title: 'Technical Support Engineer', period: 'Sep 2020 – Feb 2022', city: 'Bengaluru',
+    work: 'I helped customers describe technical issues, work through troubleshooting steps and verify the outcome.'
+  }
+];
 
-    return (
-        <div className="mb-16">
-            <div className="mb-8">
-                <h3 className="text-2xl font-bold mb-4">Experience</h3>
-            </div>
-            <div className="space-y-12 relative">
-                <div className="absolute left-0 top-2 -bottom-12 w-[2px] bg-neutral-700 pointer-events-none" />
-                {experiences.map((exp, index) => (
-                    <div
-                        key={index}
-                        className="pl-12 relative group"
-                        onMouseEnter={() => setHovered(index)}
-                        onMouseLeave={() => setHovered(null)}
-                    >
-                        <div
-                            className={`absolute w-3 h-3 rounded-full -left-[0.3rem] top-2 transition-colors duration-200
-                                ${hovered === index ? themeColors.bg : "bg-neutral-500"}`}
-                        ></div>
-                        <span
-                            className={`font-medium mb-4 block transition-colors duration-200
-                                ${hovered === index ? themeColors.text : "text-neutral-400"}`}
-                        >
-                            {exp.period}
-                        </span>
-                        {exp.roles.map((role, roleIndex) => (
-                            <div key={roleIndex} className={roleIndex !== exp.roles.length - 1 ? 'mb-6' : ''}>
-                                <h3 className="text-xl font-bold">{role.title}</h3>
-                                <p className="text-neutral-400">{role.company}</p>
-                            </div>
-                        ))}
-                    </div>
-                ))}
-            </div>
-        </div>
-    );
-};
-
-export default Experience;
+export default function Experience() {
+  const { themeColors } = useTheme();
+  return (
+    <ol className="mb-14 border-l border-neutral-700">
+      {roles.map(({ company, title, period, city, work, tools }) => (
+        <li key={company} className="relative pl-6 pb-10 last:pb-0">
+          <span className={`absolute -left-1.5 top-1.5 size-3 rounded-full ${themeColors.bg}`} />
+          <p className={`text-sm ${themeColors.text}`}>{period} · {city}</p>
+          <h3 className="text-2xl font-semibold mt-2">{company}</h3>
+          <p className="text-lg">{title}</p>
+          {work && <p className="mt-3 text-neutral-300">{work}</p>}
+          {tools && <p className="mt-3 text-sm text-neutral-400">{tools}</p>}
+        </li>
+      ))}
+    </ol>
+  );
+}

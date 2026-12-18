@@ -7,7 +7,8 @@ const Portfolio = () => {
   const projects = [
     {
       id: 1,
-      title: "FinSage.ai - AI Financial Intelligence Platform",
+      title: "FinSage.ai",
+      summary: "Compare the financial impact of a career change, investment or major purchase using interactive charts and AI-assisted suggestions.",
       image: "https://raw.githubusercontent.com/smith-bimal/FinSage.ai/refs/heads/main/uploads/landing%20page.png",
       categories: ["React.js", "Node.js", "Express.js", "MongoDB", "Gen AI", "Tailwind"],
       fullWidth: true,
@@ -16,12 +17,13 @@ const Portfolio = () => {
     },
     {
       id: 2,
-      title: "TripMate - Online Trip Planning Application",
+      title: "TripMate",
+      summary: "Plan an itinerary, map destinations, compare expenses with a budget and export the trip as a PDF for offline access.",
       image: "tripmate.png",
       categories: ["React", "Node.js", "Express.js", "MongoDB", "JWT", "Tailwind"],
       fullWidth: false,
       link: "https://tripmate-sand.vercel.app",
-      repo: "https://github.com/smith-bimal/B43_WEB_200_Web-Project-195"
+      repo: "https://github.com/smith-bimal/TripMate"
     },
     {
       id: 3,
@@ -34,7 +36,7 @@ const Portfolio = () => {
     },
     {
       id: 4,
-      title: "NookNest - Online Hotel Booking System",
+      title: "NookNest — Hotel Booking",
       image: "nooknest.png",
       categories: ["Node.js", "Express.js", "MongoDB", "EJS", "Bootstrap", "MapBox"],
       fullWidth: true,
@@ -55,59 +57,25 @@ const Portfolio = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {projects.map(project => (
-            <div key={project.id} className={`${project.fullWidth ? 'md:col-span-2' : 'lg:col-span-2 xl:col-span-1'}`}>
-              <div className="group overflow-hidden rounded-xl relative">
-                {/* Outer anchor removed, only image is clickable */}
-                <div className="block overflow-hidden relative cursor-pointer" onClick={() => window.open(project.link, "_blank")}>
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    className={`w-full ${project.fullWidth ? "h-[500px] group-hover:scale-[1.02]" : "h-[300px] group-hover:scale-[1.05]"} object-cover object-top transition-transform`}
-                  />
-                  <div
-                    className="absolute bottom-0 left-0 w-full"
-                    style={{
-                      background: "linear-gradient(to top, rgba(0,0,0,0.85) 70%, rgba(0,0,0,0.0) 100%)"
-                    }}
-                  >
-                    <div className="p-6">
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {project.categories.map((category, index) => (
-                          <span key={index} className="bg-neutral-700 text-sm py-1 px-3 rounded-full">{category}</span>
-                        ))}
-                      </div>
-                      <h3 className="text-xl font-bold">
-                        <span className={`group-hover:${themeColors.text} transition-colors`}>{project.title}</span>
-                      </h3>
-                      {project.repo && (
-                        <a
-                          href={project.repo}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`text-xs underline mt-2 inline-block text-neutral-400 hover:${themeColors.text} transition-colors`}
-                        >
-                          View Code
-                        </a>
-                      )}
-                    </div>
-                  </div>
+            <article key={project.id} className={`rounded-2xl overflow-hidden border border-white/15 bg-white/5 ${project.fullWidth ? 'md:col-span-full' : ''}`}>
+              <a href={project.link} aria-label={`Open ${project.title} demo`}>
+                <img src={project.image} alt="" loading="lazy" className="aspect-video object-cover object-top w-full" />
+              </a>
+              <div className="p-6">
+                <h3 className="text-2xl font-semibold">{project.title}</h3>
+                {project.summary && <p className="mt-3 text-neutral-300">{project.summary}</p>}
+                <p className="text-sm my-4 text-neutral-400">{project.categories.join(' · ')}</p>
+                <div className="flex gap-5 flex-wrap underline underline-offset-4">
+                  <a className={themeColors.text} href={project.link}>Live demo ↗</a>
+                  <a href={project.repo}>View code ↗</a>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
-        <div className="mt-8 flex justify-center">
-          <a
-            href="https://github.com/smith-bimal?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`text-base underline transition-colors duration-200 text-neutral-400 hover:${themeColors.text}`}
-          >
-            And more...
-          </a>
-        </div>
+        <a className="mt-8 inline-block underline" href="https://github.com/smith-bimal?tab=repositories">More projects on GitHub ↗</a>
       </div>
     </section>
   );

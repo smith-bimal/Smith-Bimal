@@ -6,13 +6,13 @@ const Education = () => {
     const [hovered, setHovered] = useState(null);
     const education = [
         {
-            period: "Jul 2022 - Oct 2024",
-            title: "Masters in Computer Applications (CS)",
-            institution: "Jain University, Bangalore"
+            period: "Jul 2022 - Sep 2024",
+            title: "Master of Computer Applications · 9.33 CGPA",
+            institution: "Jain (Deemed-to-be University), Bengaluru"
         },
         {
             period: "Jul 2016 - Dec 2020",
-            title: "Bachelor of Technology (CSE)",
+            title: "Bachelor of Technology (CSE) · 7.72 CGPA",
             institution: "GIET, Bhubaneswar"
         },
         {

@@ -12,17 +12,8 @@ const themeColors = [
     { name: "violet", class: "bg-violet-500", value: "violet" },
 ];
 
-const threeDShapes = [
-    { name: "Earth Lines Sphere", video: "video1.mp4" },
-    { name: "3D Abstract Ball", video: "video2.mp4" },
-    { name: "Water Waves", video: "video3.mp4" },
-    { name: "Liquids Wavy", video: "video4.mp4" },
-    { name: "Solid Color", video: ".mp4" },
-    { name: "Simple Strings", video: "video5.mp4" },
-];
-
 const ThemeConfigPanel = ({ open, setConfigOpen }) => {
-    const { theme, setCurrentTheme } = useTheme();
+    const { currentTheme: theme, setCurrentTheme } = useTheme();
 
     const handleThemeChange = (color) => {
         localStorage.setItem("theme", color);
@@ -33,6 +24,7 @@ const ThemeConfigPanel = ({ open, setConfigOpen }) => {
     return (
         <div
             className={`fixed top-0 right-0 h-full w-full md:w-3xl bg-neutral-900 z-50 transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}
+            inert={!open}
             style={{ maxWidth: "100vw" }}
         >
             <div className="p-10 pt-20 lg:p-30 transition-all">
@@ -54,16 +46,7 @@ const ThemeConfigPanel = ({ open, setConfigOpen }) => {
                         ))}
                     </div>
                 </div>
-                <div>
-                    <div className="text-xs font-semibold mb-4 lg:mb-10 text-neutral-400">THREE DIMENSIONAL SHAPES</div>
-                    <div className="flex flex-wrap gap-8 lg:gap-x-12">
-                        {threeDShapes.map((shape) => (
-                            <div key={shape.name} className="text-white text-sm font-normal cursor-pointer whitespace-nowrap">
-                                {shape.name}
-                            </div>
-                        ))}
-                    </div>
-                </div>
+                <button onClick={() => setConfigOpen(false)}>Close</button>
             </div>
         </div>
     );

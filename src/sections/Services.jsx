@@ -9,25 +9,21 @@ const Services = () => {
       icon: <Server className={`text-4xl ${themeColors.text}`} />,
       title: "Backend Development",
       description: "Design and build robust, scalable backend systems using Node.js, Express.js, Python, and Flask.",
-      projects: 9
     },
     {
       icon: <Layers className={`text-4xl ${themeColors.text}`} />,
-      title: "Full Stack Web Applications",
-      description: "Develop end-to-end web applications with React, Node.js, Express.js, and MongoDB.",
-      projects: 7
+      title: "Web & Mobile Apps",
+      description: "Build React interfaces and React Native apps connected to shared backend services.",
     },
     {
       icon: <Database className={`text-4xl ${themeColors.text}`} />,
       title: "Database Design & Management",
       description: "Efficiently design, manage, and optimize SQL and NoSQL databases like MySQL and MongoDB.",
-      projects: 9
     },
     {
       icon: <Plug className={`text-4xl ${themeColors.text}`} />,
       title: "RESTful API Development",
       description: "Build secure and scalable RESTful APIs for seamless integration and data exchange.",
-      projects: 9
     }
   ];
 
@@ -51,7 +47,6 @@ const Services = () => {
                 {service.icon}
               </div>
               <p className="text-neutral-400 mb-6">{service.description}</p>
-              <span className={`text-sm ${themeColors.text}`}>{service.projects} Projects</span>
             </div>
           ))}
         </div>
