@@ -24,12 +24,12 @@ const Hero = () => {
           <div className="flex flex-wrap md:flex-nowrap gap-10 animate-fadeIn">
             <div>
               <h2 className="text-4xl font-bold mb-2">10+</h2>
-              <p className="text-neutral-400">Projects<br />Completed</p>
+              <p className="text-neutral-400">Projects<br />Delivered</p>
             </div>
 
             <div>
-              <h2 className="text-4xl font-bold mb-2">2+</h2>
-              <p className="text-neutral-400">Years of professional<br />development experience</p>
+              <h2 className="text-4xl font-bold mb-2">2.5+</h2>
+              <p className="text-neutral-400">Years of Development<br />Experience</p>
             </div>
           </div>
 
